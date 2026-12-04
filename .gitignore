@@ -21,6 +21,7 @@ data/
 storage/
 cookies/
 logs/
+promo-video/
 *.db
 *.sqlite
 *.sqlite3

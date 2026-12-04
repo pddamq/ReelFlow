@@ -2,17 +2,17 @@
 
 # ReelFlow
 
-### 本地优先的 AI 短视频全链路工作台 & MCP Server
+### 开源、免费、纯本地运行的「AI 短视频创作 & 多平台自动发布工作台」
 
-**链接解析 · 语音转字幕 · AI 爆款拆解二创 · 直播录播高光切片 · 多平台定时分发**
+**支持 抖音 · TikTok · 小红书 · B站 · 快手 · 微信视频号**  
+**从链接解析 → 语音提字幕 → AI 拆解爆款脚本 → 直播录播切片 → 多平台定时发布，一站搞定**
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 [![CI](https://github.com/pddamq/ReelFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/pddamq/ReelFlow/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://python.org)
 [![Vue 3](https://img.shields.io/badge/Vue-3.x-4FC08D?logo=vue.js&logoColor=white)](https://vuejs.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![MCP Ready](https://img.shields.io/badge/MCP-Ready-8B5CF6)](./docs/mcp-guide.md)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](./docker-compose.yml)
+[![MCP Ready](https://img.shields.io/badge/MCP_Server-8_Tools-8B5CF6)](./docs/mcp-guide.md)
+[![OS](https://img.shields.io/badge/OS-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Docker-0ea5e9)](#快速上手2-分钟跑起来)
 
 [English](./README.md) | **简体中文**
 
@@ -20,71 +20,111 @@
 
 ---
 
-## 为什么做 ReelFlow？
+## 这个项目是干嘛的？
 
-面向自媒体创作者、直播切片团队与 AI 开发者，**ReelFlow** 将分散在命令行里的视频解析、语音转写、AI 文案拆解、直播高光切片和多平台发布工具，整合为一款**高颜值、纯本地运行、零服务器成本**的现代化开源工作台：
+一句话概括：**ReelFlow 是一个装在你自己电脑或 NAS 上的「私人 AI 短视频工厂」**。
 
-- **纯本地优先（Local-First）**：数据、视频素材、账号 Cookie 和 API Key 全部留在你自己的电脑或 NAS，使用本地家庭网络 IP 与本机算力，大幅降低风控与运维成本。
-- **开箱即用的双形态**：
-  - **可视化 WebUI（Vue 3 暗黑极简工作台）**：零命令行门槛，支持中英切换、在线视频预览、实时任务日志抽屉。
-  - **原生 MCP Server**：直接接入 Claude Desktop、Cursor、Dify、n8n，一句话让 AI 接管全流程。
-- **双通道多平台发布**：
-  - **官方合规通道**：内置**抖音开放平台 OAuth 2.0 & OpenAPI v2** 完整客户端，企业号/蓝V可直接合规发布与管评。
-  - **本地自动化通道**：支持网页端可视化扫码更新登录态、Cookie 验活及多平台（抖音 / 小红书 / B站 / 快手 / 视频号 / TikTok）定时发布排期。
-- **严格开源协议合规**：整体采用 **Apache-2.0** 协议，所有可选集成适配层均仅对接 **Apache-2.0 / MIT** 宽松协议生态，无 GPL/AGPL 传染或非商用冲突。
+做短视频的人通常要同时打开 5、6 个零散工具：找网站下无水印视频 → 用剪映提字幕 → 把文案粘给 ChatGPT/DeepSeek 改写 → 用 FFmpeg 切竖屏 → 再逐个登录抖音、小红书、B站上传发布。
+
+**ReelFlow 把整条链路整合进一个高颜值本地网页工作台**，并且：
+- **完全运行在你自己电脑上（零服务器成本）**：视频素材、账号 Cookie 和 API 密钥 100% 存在你本地磁盘，走你自己的家庭网络 IP，隐私安全且不易触发机房风控。
+- **人机双入口**：普通创作者直接用**可视化暗黑网页后台**点按钮操作；AI 玩家和开发者还可以通过内置的 **MCP Server**，让 **Claude / Cursor / Dify** 用一句话自动接管整个流程。
+- **开箱即用**：不填任何付费 API Key 也能立刻体验完整界面、FFmpeg 真实视频处理、9:16 高光切片与本地启发式爆款拆解；填入任意大模型 Key（DeepSeek / 通义千问 / OpenAI / 本地 Ollama）即刻升级深度 AI 创作。
 
 ---
 
-## 核心功能一览
+## 支持哪些平台？（能力全景表）
 
-1. **📡 素材解析与管理（Studio）**
-   - 支持粘贴抖音 / TikTok / B站 链接解析（可无缝挂载 `Douyin_TikTok_Download_API` 微服务或本地 `f2`）、拖拽上传本地视频、或一键用 FFmpeg 生成测试样例视频立即体验。
-   - 自动用 `ffprobe` 提取时长、分辨率、码率，用 `ffmpeg` 生成视频封面缩略图。
-2. **🧠 AI 爆款拆解与二创工作室（AI Workbench）**
-   - 集成 `faster-whisper`（自动检测 CUDA GPU / CPU 降级）与 OpenAI Whisper API，一键抽取口播逐字稿并导出标准 `.srt` / `.vtt` 字幕。
-   - 对接任意 OpenAI 兼容模型（**DeepSeek / 通义千问 / OpenAI / 本地 Ollama**），一键输出：**黄金前 3 秒钩子分析、情绪节奏曲线、爆款五维评分、3 种风格的二创口播脚本及爆款标题/标签**。
-3. **🎥 直播值守与 AI 高光切片（Live & Clip）**
-   - 7×24 监控直播间状态，基于 FFmpeg 执行真实流录制与本地归档；
-   - 结合弹幕热词峰值密度 + 语音时间轴自动定位高光时刻，调用 FFmpeg 真实切出原画或 **`9:16` 竖屏** 高光短视频 MP4，可直接在网页播放与下载。
-4. **🚀 多平台分发与账号中心（Publish）**
-   - 统一管理抖音、小红书、B站、快手、视频号、TikTok 会话状态，内置网页扫码登录状态机、Cookie 导入与有效性校验；
-   - 内置后台定时扫描调度器，到点自动触发发布任务；同时支持抖音官方 OpenAPI 一键 OAuth 授权与合规投稿。
-5. **🤖 MCP & 开发者生态中心（MCP Hub）**
-   - 一键复制 Claude Desktop / Cursor 配置 JSON，并支持在网页上直接调试 8 个内置 MCP Tool。
+### 1. 短视频 / 直播 / 发布平台支持矩阵
+
+| 平台 | 链接解析入库 | 直播间监控 & 录播 | 字幕提取 & AI 爆款拆解 | 9:16 竖屏高光切片 | 网页扫码 & 定时分发 | 官方合规 OpenAPI |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **抖音 (Douyin)** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ *(内置 OAuth2 + OpenAPI v2)* |
+| **TikTok** | ✅ | ✅ | ✅ | ✅ | ✅ | 🔌 *(预留扩展)* |
+| **小红书 (Xiaohongshu)** | ✅ *(元数据/本地)* | — | ✅ | ✅ | ✅ | — |
+| **哔哩哔哩 (Bilibili)** | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| **快手 (Kuaishou)** | ✅ *(元数据/本地)* | ✅ | ✅ | ✅ | ✅ | — |
+| **微信视频号 (Channels)** | 📁 *(支持本地导入)* | — | ✅ | ✅ | ✅ | — |
+| **本地任意 MP4/MOV/MKV** | ✅ *(拖拽直接上传)* | — | ✅ | ✅ | ✅ | — |
+
+> **说明**：
+> - **抖音 / TikTok 无水印直链下载**：通过 `docker compose --profile full up -d` 可一键挂载开源 Apache-2.0 解析容器（`Douyin_TikTok_Download_API`），或在设置页填写你自建的解析服务地址；也可以直接拖拽上传任意本地视频文件。
+> - **双通道发布架构**：个人创作者可用「本地浏览器自动化 + 网页扫码保存会话」；企业号 / 蓝 V 商家可直接切换到内置的「**抖音开放平台官方 OpenAPI v2**」实现 100% 官方合规发布。
+
+### 2. 支持的大模型、AI 客户端与运行环境
+
+| 生态维度 | 支持清单 |
+| :--- | :--- |
+| **大语言模型（LLM）** | **DeepSeek**、**通义千问 (Qwen/DashScope)**、**OpenAI (GPT-4o)**、**本地 Ollama（完全免费离线）**，以及任何 OpenAI 兼容接口 |
+| **语音转文字（ASR）** | **faster-whisper**（本地免费离线，自动识别 NVIDIA CUDA GPU / CPU 降级）、OpenAI 兼容 Whisper API |
+| **AI Agent 客户端（MCP）** | **Claude Desktop**、**Cursor**、**Windsurf**、**Dify**、**n8n**（内置 8 个标准 MCP Tools） |
+| **运行平台 / 系统** | **Windows 10/11**（双击 `start.bat` 一键启动）、**macOS**、**Linux**、**Docker / 家庭 NAS**（群晖、飞牛、Unraid） |
 
 ---
 
-## 两分钟本地部署
+## 界面实机预览
 
-### 方式一：本地一键启动（推荐，支持 Windows / macOS / Linux）
+### 1. 工作台总览（一键跑通全链路 + 本地引擎状态监控）
+![ReelFlow Dashboard](./docs/images/preview-dashboard.png)
 
-提前确保本机已安装 **Python 3.10+**、**Node.js 20+** 与 **FFmpeg**：
+### 2. AI 爆款拆解 & 二创工作室（黄金前 3 秒分析 + 五维评分 + 分镜拆解 + 3 套脚本 + 字幕编辑器）
+![ReelFlow AI Workbench](./docs/images/preview-ai-workbench.png)
+
+### 3. 多平台分发中心（网页扫码绑定 + 官方抖音 OpenAPI OAuth 授权 + 定时发布排期）
+![ReelFlow Publish Center](./docs/images/preview-publish.png)
+
+---
+
+## 你能用它做什么？（4 大核心场景）
+
+1. **🔥 拆解对标爆款 & 一键写二创脚本**
+   - 粘贴视频链接或上传 MP4 → 自动抽音生成带时间轴字幕（支持网页在线修改 + 导出 `.srt` / `.vtt`）→ AI 一键输出**爆款五维评分、黄金前 3 秒吸睛拆解、分镜节奏表、3 套不同风格口播二创脚本及爆款标题/标签**。
+2. **🎥 直播间自动录播 & 9:16 高光切片**
+   - 添加抖音 / TikTok / B站 / 快手直播间监控，使用 FFmpeg 录制归档并生成弹幕热词峰值曲线；自动定位高能片段，真实调用 FFmpeg 一键裁出 **`9:16` 竖屏 MP4 成片**（支持烧录对齐字幕），网页直接播放下载。
+3. **🚀 一个人管理 6 个平台的定时发布**
+   - 告别手动复制 F12 Cookie：支持网页端扫码绑定多平台账号，本地安全保存会话并一键检测有效性；支持定时排期队列自动触发发布，也支持抖音企业号通过**官方 OpenAPI v2** 合规投稿。
+4. **🤖 让 Claude / Cursor 一句话帮你干活（MCP）**
+   - 配置好内置 MCP Server 后，直接在 AI 对话框里输入：
+     > *“帮我解析这条抖音视频，提取字幕，按 AI 科技赛道改写三套爆款口播脚本，切出前 5 秒竖屏高光，并排期明晚 8 点发到抖音和小红书。”*
+
+---
+
+## 快速上手（2 分钟跑起来）
+
+### 方式一：本地一键启动（Windows / macOS / Linux，无需 Docker）
+
+确保电脑已安装 **Python 3.10+**、**Node.js 20+** 与 **FFmpeg**：
 
 ```bash
-# Windows 直接双击或终端执行
+git clone https://github.com/pddamq/ReelFlow.git
+cd ReelFlow
+
+# Windows：直接双击 start.bat，或在终端执行
 start.bat
 
 # macOS / Linux
 chmod +x start.sh && ./start.sh
 ```
 
-启动后浏览器会自动打开：**http://127.0.0.1:8000**（API 文档位于 **http://127.0.0.1:8000/docs**）。
+启动后浏览器会自动打开：**http://127.0.0.1:8000**（进入首页点一下 **「一键跑通全链路演示」**，无需任何配置即可立刻看到完整效果！）。
 
-### 方式二：Docker Compose 一键编排
+### 方式二：Docker Compose 一键部署（适合服务器 / 家庭 NAS）
 
 ```bash
+git clone https://github.com/pddamq/ReelFlow.git
+cd ReelFlow
 cp .env.example .env
 
-# 启动 ReelFlow 核心工作台（前端 + 后端 + SQLite）
+# 仅启动 ReelFlow 工作台（前端 + 后端 + SQLite）
 docker compose up -d
 
-# 如需同时挂载开源无水印解析微服务（Evil0ctal/Douyin_TikTok_Download_API）
+# 完整版：同时一键挂载开源无水印视频解析微服务（Apache-2.0）
 docker compose --profile full up -d
 ```
 
-### 按需启用本地 Whisper / Playwright 增强能力
+### 按需启用本地离线 Whisper / Playwright 自动投稿
 
-核心依赖保持极致轻量，几秒装完；如需开启本机离线 Whisper 转写或浏览器自动化发布：
+默认核心依赖极简轻快（几秒安装完毕）；如需开启本机离线语音识别或浏览器自动上传，再按需执行：
 
 ```bash
 pip install -r backend/requirements-ai.txt
@@ -93,9 +133,9 @@ playwright install chromium
 
 ---
 
-## 接入 AI Agent（MCP 协议）
+## 接入 Claude Desktop / Cursor（MCP 协议）
 
-在 Claude Desktop 或 Cursor 的 MCP 配置中添加：
+将下方配置添加到你的 MCP 客户端（也可以打开本地工作台的 **「MCP Agent 中心」** 一键复制适配你本机路径的 JSON，并直接在网页在线调试 8 个 Tool）：
 
 ```json
 {
@@ -103,27 +143,29 @@ playwright install chromium
     "reelflow": {
       "command": "python",
       "args": ["-m", "app.mcp.server"],
-      "cwd": "/absolute/path/to/reelflow/backend"
+      "cwd": "/absolute/path/to/ReelFlow/backend"
     }
   }
 }
 ```
 
-配置完成后，直接在对话框里输入：
-> *“帮我解析这个抖音链接，提取语音文案，拆解它的爆款前3秒结构，改写一份 AI 科技赛道的口播脚本，并排期明天晚上 8 点发布到抖音和小红书。”*
-
-详细文档见 [docs/mcp-guide.md](./docs/mcp-guide.md) 与 [docs/architecture.md](./docs/architecture.md)。
+详细接入教程见 [docs/mcp-guide.md](./docs/mcp-guide.md)，系统架构设计见 [docs/architecture.md](./docs/architecture.md)。
 
 ---
 
-## 致谢与第三方开源协议
+## 常见问题（FAQ）
 
-本项目遵循严格的松耦合适配器模式，仅对接宽松协议（Apache-2.0 / MIT）的优秀开源生态，完整清单见 [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md)。
+- **Q：没有大模型 API Key 或没有独立显卡能用吗？**
+  - **可以。** 没填 API Key 时系统内置本地启发式分析器，能完整跑通界面、字幕编辑、FFmpeg 切片和发布排期；填上 DeepSeek（极便宜）或连接本机 Ollama 后即可解锁完整大模型深度拆解。没有 GPU 时 Whisper 会自动降级到 CPU 运行。
+- **Q：支持商业使用或二次开发吗？**
+  - **完全支持。** 本项目采用宽松的 **Apache-2.0** 开源协议，且所有可选集成适配器严格只对接 **Apache-2.0 / MIT** 生态项目（详见 [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md)），无 GPL/AGPL 传染或非商用协议冲突。
+- **Q：我的账号 Cookie 和 API 密钥安全吗？**
+  - 所有数据库（SQLite）、视频素材、Cookie 会话和密钥 100% 存储在你本地 `data/` 目录，不经过任何第三方中转服务器。
 
-## 免责声明
+---
 
-本项目仅供**技术学习、个人效率提升与合法授权范围内的内容管理**使用。请严格遵守中国及当地法律法规与各目标平台服务条款，切勿用于任何违法违规、侵犯版权或破坏平台正常运营的行为。企业及商用场景请务必使用内置的**抖音开放平台官方 OpenAPI 模式**。
+## 免责声明与开源协议
 
-## 开源协议
+本项目仅供**技术学习、个人创作效率提升与合法授权范围内的内容管理**使用。请严格遵守当地法律法规与各平台服务条款；商业及企业级抖音接入请优先使用内置的**抖音开放平台官方 OpenAPI 模式**。
 
-基于 [Apache License 2.0](./LICENSE) 开源。
+基于 [Apache License 2.0](./LICENSE) 开源。如果这个项目帮到了你，欢迎点一颗 **Star ⭐** 支持持续更新！
