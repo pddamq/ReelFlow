@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #080b14;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.14), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.12), transparent 34%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b101d;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #26314d;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3b4b75;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-panel/85 backdrop-blur-md border border-border/80 rounded-2xl shadow-xl shadow-black/25;
+  }
+  .glass-card {
+    @apply bg-card/85 border border-border/75 rounded-xl transition-all duration-200 hover:border-violet-500/40;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-white
+      bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400
+      shadow-lg shadow-violet-900/30 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-slate-200
+      bg-slate-800/80 hover:bg-slate-700/80 border border-border active:scale-[0.98] transition-all disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-rose-300
+      bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 transition-all;
+  }
+  .input-field {
+    @apply w-full px-3.5 py-2.5 rounded-xl bg-canvas/85 border border-border text-sm text-slate-100
+      placeholder:text-slate-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/40 transition;
+  }
+}

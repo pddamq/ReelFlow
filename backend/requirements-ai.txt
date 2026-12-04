@@ -1,0 +1,7 @@
+# Optional local AI & browser automation extras (All MIT / Apache-2.0)
+# Install when you want local GPU/CPU Whisper ASR, Playwright auto-publishing, or f2 parsing:
+#   pip install -r backend/requirements-ai.txt
+#   playwright install chromium
+faster-whisper>=1.1.0
+playwright>=1.48.0
+f2>=0.0.1.7

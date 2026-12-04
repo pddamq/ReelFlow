@@ -1,0 +1,38 @@
+services:
+  reelflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: reelflow:latest
+    container_name: reelflow
+    restart: unless-stopped
+    ports:
+      - "${REELFLOW_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - REELFLOW_HOST=0.0.0.0
+      - REELFLOW_PORT=8000
+      - REELFLOW_DATA_DIR=/app/data
+      - PARSER_API_URL=${PARSER_API_URL:-}
+    volumes:
+      - ./data:/app/data
+    networks:
+      - reelflow-net
+
+  # Optional sidecar: Evil0ctal/Douyin_TikTok_Download_API (Apache-2.0)
+  # Enable with: docker compose --profile full up -d
+  douyin-parser:
+    image: evil0ctal/douyin_tiktok_download_api:latest
+    container_name: reelflow-parser
+    profiles: ["full"]
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    networks:
+      - reelflow-net
+
+networks:
+  reelflow-net:
+    driver: bridge

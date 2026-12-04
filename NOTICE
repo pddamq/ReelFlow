@@ -1,0 +1,9 @@
+ReelFlow — Local-First AI Short-Video Studio & MCP Server
+Copyright 2026 ReelFlow Contributors
+
+This product is licensed under the Apache License, Version 2.0.
+
+ReelFlow provides modular, loosely-coupled integration adapters for permissive
+open-source projects (Apache-2.0 / MIT). Please refer to THIRD_PARTY_LICENSES.md
+for detailed attribution and license information for all integrated ecosystems
+and optional runtime dependencies.
