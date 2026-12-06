@@ -2,7 +2,9 @@
 
 # ReelFlow
 
-### First-Class Visual Studio & MCP Server Built Around the Official Douyin Open CLI (`douyin-open-cli`)
+### Official Douyin Open CLI (`douyin-open-cli`) GUI Studio, Local AI Short-Video Factory & MCP Server
+
+> **抖音官方 CLI (`douyin-open-cli`) 可视化图形工作台 & 本地 AI 短视频工厂** — 支持抖音个人号零风控扫码发布、官方免下载秒提逐字稿、AI 爆款脚本拆解、直播高光 9:16 切片、六大平台分发（抖音 / 小红书 / B站 / 快手 / 视频号 / TikTok）与 11 个 Claude/Cursor MCP 工具。
 
 **🔥 Native Dec 2026 Official `douyin-open-cli` Integration: Zero-Risk Personal Account QR Auth · Official Instant Video Transcripts · `--dry-run` Write Safety Guardrails · AI Viral Script Lab · `9:16` Live Auto-Clipping · 6-Platform Publishing**
 
