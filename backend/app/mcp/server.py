@@ -19,6 +19,13 @@ from app.config import get_effective_setting
 from app.core.media_utils import ffmpeg_available, ffprobe_available
 from app.database import init_db, session_scope
 from app.engines.ai_engine import analyze_viral_media
+from app.engines.douyin_cli import (
+    extract_official_video_text,
+    get_douyin_cli_status,
+    is_douyin_cli_installed,
+    list_personal_videos,
+    resolve_douyin_cli_binary,
+)
 from app.engines.douyin_openapi import DouyinOpenAPIClient
 from app.engines.live_engine import slice_highlight_clip
 from app.engines.parser_engine import (
@@ -116,7 +123,7 @@ MCP_TOOL_CATALOG: list[dict[str, Any]] = [
     },
     {
         "name": "reelflow_douyin_oauth_url",
-        "description": "Generate an official compliant Douyin Open Platform OAuth 2.0 authorization URL.",
+        "description": "Generate an official compliant Douyin Open Platform OAuth 2.0 authorization URL (Enterprise / Blue-V).",
         "parameters": {
             "type": "object",
             "properties": {
@@ -125,6 +132,31 @@ MCP_TOOL_CATALOG: list[dict[str, Any]] = [
                     "default": "user_info,video.create.bind,video.list.bind,video.data.bind",
                 }
             },
+            "required": [],
+        },
+    },
+    {
+        "name": "reelflow_douyin_cli_status",
+        "description": "Inspect official `douyin-open-cli` (Dec 2026 personal account CLI) installation, version, and OAuth login status.",
+        "parameters": {"type": "object", "properties": {}, "required": []},
+    },
+    {
+        "name": "reelflow_douyin_cli_video_text",
+        "description": "Call official `douyin-open-cli video text` to extract high-accuracy spoken transcript directly from a Douyin URL or aweme_id.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "target": {"type": "string", "description": "Douyin video URL or aweme_id"},
+            },
+            "required": ["target"],
+        },
+    },
+    {
+        "name": "reelflow_douyin_cli_videos",
+        "description": "List published personal videos via official `douyin-open-cli video list` for AI analytics & review.",
+        "parameters": {
+            "type": "object",
+            "properties": {"count": {"type": "integer", "default": 10}},
             "required": [],
         },
     },
@@ -137,6 +169,7 @@ def list_mcp_tools() -> list[dict[str, Any]]:
 
 async def tool_system_status() -> dict[str, Any]:
     client = DouyinOpenAPIClient()
+    cli_bin = resolve_douyin_cli_binary()
     return {
         "service": "ReelFlow Local-First AI Short-Video Studio",
         "ffmpeg": ffmpeg_available(),
@@ -150,6 +183,8 @@ async def tool_system_status() -> dict[str, Any]:
         or str(get_effective_setting("llm_provider")).lower() == "ollama",
         "llm_provider": get_effective_setting("llm_provider"),
         "llm_model": get_effective_setting("llm_model"),
+        "douyin_cli_installed": is_douyin_cli_installed(),
+        "douyin_cli_binary": str(cli_bin) if cli_bin else "",
         "douyin_openapi_configured": client.is_configured,
     }
 
@@ -304,6 +339,18 @@ async def tool_douyin_oauth_url(
     }
 
 
+async def tool_douyin_cli_status() -> dict[str, Any]:
+    return await get_douyin_cli_status()
+
+
+async def tool_douyin_cli_video_text(target: str) -> dict[str, Any]:
+    return await extract_official_video_text(target)
+
+
+async def tool_douyin_cli_videos(count: int = 10) -> dict[str, Any]:
+    return await list_personal_videos(count=count)
+
+
 async def invoke_mcp_tool(tool_name: str, arguments: dict[str, Any] | None = None) -> dict[str, Any]:
     """Unified dispatcher used by both the WebUI MCP Hub and the stdio MCP server."""
     args = arguments or {}
@@ -337,6 +384,9 @@ async def invoke_mcp_tool(tool_name: str, arguments: dict[str, Any] | None = Non
         "reelflow_douyin_oauth_url": lambda a: tool_douyin_oauth_url(
             scopes=str(a.get("scopes", "user_info,video.create.bind,video.list.bind,video.data.bind"))
         ),
+        "reelflow_douyin_cli_status": lambda a: tool_douyin_cli_status(),
+        "reelflow_douyin_cli_video_text": lambda a: tool_douyin_cli_video_text(target=a["target"]),
+        "reelflow_douyin_cli_videos": lambda a: tool_douyin_cli_videos(count=int(a.get("count", 10))),
     }
     if tool_name not in handlers:
         raise ValueError(f"Unknown MCP tool: {tool_name}")
@@ -443,6 +493,24 @@ def create_fastmcp_server():
         """Generate an official Douyin Open Platform OAuth 2.0 authorization URL."""
         await init_db()
         return json.dumps(await tool_douyin_oauth_url(scopes=scopes), ensure_ascii=False, indent=2)
+
+    @mcp.tool()
+    async def reelflow_douyin_cli_status() -> str:
+        """Inspect official douyin-open-cli installation, version, and personal account OAuth status."""
+        await init_db()
+        return json.dumps(await tool_douyin_cli_status(), ensure_ascii=False, indent=2)
+
+    @mcp.tool()
+    async def reelflow_douyin_cli_video_text(target: str) -> str:
+        """Extract high-accuracy spoken transcript directly via official `douyin-open-cli video text`."""
+        await init_db()
+        return json.dumps(await tool_douyin_cli_video_text(target=target), ensure_ascii=False, indent=2)
+
+    @mcp.tool()
+    async def reelflow_douyin_cli_videos(count: int = 10) -> str:
+        """List published personal videos via official `douyin-open-cli video list`."""
+        await init_db()
+        return json.dumps(await tool_douyin_cli_videos(count=count), ensure_ascii=False, indent=2)
 
     @mcp.resource("reelflow://status")
     async def status_resource() -> str:

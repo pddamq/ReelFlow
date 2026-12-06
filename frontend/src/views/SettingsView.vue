@@ -21,6 +21,9 @@ const form = reactive<Record<string, any>>({
   whisper_api_key: '',
   parser_api_url: '',
   parser_timeout: 30,
+  douyin_cli_path: '',
+  douyin_cli_config_dir: '',
+  douyin_cli_safe_mode: true,
   douyin_client_key: '',
   douyin_client_secret: '',
   douyin_redirect_uri: 'http://127.0.0.1:8000/api/v1/publish/douyin/oauth/callback',
@@ -166,6 +169,30 @@ async function saveSettings() {
         <div>
           <label class="text-xs text-slate-400 block mb-1">云端 Whisper API Key（可选）</label>
           <input v-model="form.whisper_api_key" type="password" class="input-field font-mono text-xs" placeholder="留空则优先使用本机 faster-whisper" />
+        </div>
+      </section>
+
+      <!-- Official Douyin Open CLI (Personal Account Channel) -->
+      <section class="glass-panel p-5 lg:col-span-2 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-2">
+            <Shield class="w-4 h-4 text-cyan-400" />
+            <h2 class="font-semibold text-white">官方抖音 CLI (`douyin-open-cli` · 个人号官方通道)</h2>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs text-emerald-300 cursor-pointer">
+            <input v-model="form.douyin_cli_safe_mode" type="checkbox" class="accent-emerald-500" />
+            启用写操作安全护栏（默认 --dry-run 预检）
+          </label>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">自定义二进制路径（留空自动探测默认安装目录与 PATH）</label>
+            <input v-model="form.douyin_cli_path" class="input-field font-mono text-xs" placeholder="例如：C:\Users\...\AppData\Local\douyin-open-cli\bin\douyin-open-cli.exe" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">配置目录 DOUYIN_OPEN_CLI_CONFIG_DIR（可选）</label>
+            <input v-model="form.douyin_cli_config_dir" class="input-field font-mono text-xs" placeholder="留空使用官方默认目录（安装后请勿随意修改）" />
+          </div>
         </div>
       </section>
 

@@ -216,9 +216,9 @@ async function removeTask(taskId: string) {
     <section class="glass-panel p-6 space-y-4">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 class="text-xl font-bold text-white">多平台分发中心（双通道合规架构）</h1>
+          <h1 class="text-xl font-bold text-white">多平台分发中心（三通道合规架构）</h1>
           <p class="text-xs text-slate-400 mt-1">
-            支持「官方抖音开放平台 OpenAPI v2」合规企业号直发，也支持「本地浏览器自动化 / 网页扫码」零云端托管定时发布。
+            支持「官方抖音 CLI（个人号零风控直发）」+「官方抖音 OpenAPI v2（企业号/蓝V）」+「本地自动化（小红书/B站/快手/视频号/TikTok）」。
           </p>
         </div>
         <div class="flex flex-wrap gap-2.5">
@@ -280,8 +280,9 @@ async function removeTask(taskId: string) {
             <div>
               <label class="text-xs text-slate-400 block mb-1">发送通道</label>
               <select v-model="formChannel" class="input-field">
-                <option value="local_browser">本地自动化 (Playwright)</option>
-                <option value="oauth_openapi">官方抖音 OpenAPI v2</option>
+                <option value="douyin_cli">官方抖音 CLI (个人号推荐 · 新开放)</option>
+                <option value="oauth_openapi">官方抖音 OpenAPI v2 (企业号/蓝V)</option>
+                <option value="local_browser">本地自动化 (Playwright · 6大平台)</option>
               </select>
             </div>
           </div>

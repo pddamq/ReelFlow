@@ -2,6 +2,7 @@ import type {
   AIAnalysis,
   AccountSession,
   DashboardOverview,
+  DouyinCliStatus,
   HighlightClip,
   LiveRoom,
   MCPToolSchema,
@@ -36,6 +37,77 @@ async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
 export const api = {
   // Dashboard
   getOverview: () => request<DashboardOverview>('/api/v1/dashboard/overview'),
+
+  // Official Douyin Open CLI (Dec 2026 Personal Account Official Channel)
+  getDouyinCliStatus: () => request<DouyinCliStatus>('/api/v1/douyin-cli/status'),
+  installDouyinCli: () =>
+    request<{ ok: boolean; binary_path?: string; stdout?: string; stderr?: string; error?: string }>(
+      '/api/v1/douyin-cli/install',
+      { method: 'POST' },
+    ),
+  beginDouyinCliLogin: () =>
+    request<{
+      ok: boolean
+      installed: boolean
+      qr_image: string
+      qr_image_path: string
+      validity_note: string
+      data: unknown
+      stderr?: string
+    }>('/api/v1/douyin-cli/auth/begin', { method: 'POST' }),
+  completeDouyinCliLogin: () =>
+    request<{
+      ok: boolean
+      login_status: string
+      retry_after_seconds?: number
+      synced_account_id?: string
+      data: unknown
+      stderr?: string
+    }>('/api/v1/douyin-cli/auth/complete', { method: 'POST' }),
+  logoutDouyinCli: () => request<{ ok: boolean }>('/api/v1/douyin-cli/auth/logout', { method: 'POST' }),
+  getDouyinCliProfile: () =>
+    request<{ ok: boolean; installed: boolean; profile: unknown; followers: unknown; stderr?: string }>(
+      '/api/v1/douyin-cli/profile',
+    ),
+  listDouyinCliVideos: (count = 10) =>
+    request<{ ok: boolean; installed: boolean; data: unknown; stderr?: string }>(
+      `/api/v1/douyin-cli/videos?count=${count}`,
+    ),
+  extractDouyinCliText: (target: string, import_to_studio = true, custom_title = '') =>
+    request<{
+      ok: boolean
+      installed: boolean
+      text: string
+      segments: Array<{ start: number; end: number; text: string }>
+      imported_media_id: string
+      imported_transcript_id: string
+      stderr?: string
+      data: unknown
+    }>('/api/v1/douyin-cli/video/text', {
+      method: 'POST',
+      body: JSON.stringify({ target, import_to_studio, custom_title }),
+    }),
+  listDouyinCliComments: (item_id: string, count = 20) =>
+    request<{ ok: boolean; data: unknown; stderr?: string }>(
+      `/api/v1/douyin-cli/comments?item_id=${encodeURIComponent(item_id)}&count=${count}`,
+    ),
+  replyDouyinCliComment: (payload: {
+    item_id: string
+    comment_id?: string
+    content: string
+    dry_run: boolean
+    confirm: boolean
+  }) =>
+    request<{ ok: boolean; dry_run: boolean; guardrail_note: string; data: unknown; stderr?: string }>(
+      '/api/v1/douyin-cli/comments/reply',
+      { method: 'POST', body: JSON.stringify(payload) },
+    ),
+  getDouyinCliHistory: (kind: string, count = 20) =>
+    request<{ ok: boolean; data: unknown; stderr?: string }>(
+      `/api/v1/douyin-cli/history/${encodeURIComponent(kind)}?count=${count}`,
+    ),
+  getDouyinCliAvatar: () =>
+    request<{ ok: boolean; data: unknown; stderr?: string }>('/api/v1/douyin-cli/avatar'),
 
   // Media
   listMedia: () => request<MediaAsset[]>('/api/v1/media'),

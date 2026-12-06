@@ -190,8 +190,25 @@ async def transcribe_media(
     engine_used = "heuristic-demo"
     model_used = "demo-timeline"
 
+    # 0) If Douyin link & official douyin-open-cli is installed, try official `video text` first
+    if asset.platform == "douyin" and asset.source_url and "reelflow-demo" not in asset.source_url:
+        from app.engines.douyin_cli import extract_official_video_text, is_douyin_cli_installed
+
+        if is_douyin_cli_installed():
+            try:
+                if ctx:
+                    await ctx.update(progress=40, message="Extracting official transcript via douyin-open-cli video text...")
+                cli_res = await extract_official_video_text(asset.source_url)
+                if cli_res.get("ok") and cli_res.get("segments"):
+                    segments = cli_res["segments"]
+                    engine_used = "douyin-open-cli (official video text)"
+                    model_used = "douyin-official"
+            except Exception as exc:
+                if ctx:
+                    await ctx.update(log=f"douyin-open-cli video text fallback ({exc})")
+
     # Try real ASR backends based on configuration
-    if audio_path and mode in ("openai-api", "auto") and effective_api_key:
+    if not segments and audio_path and mode in ("openai-api", "auto") and effective_api_key:
         try:
             if ctx:
                 await ctx.update(progress=55, message="Transcribing via OpenAI-compatible Whisper API...")

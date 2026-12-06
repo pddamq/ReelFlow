@@ -133,7 +133,7 @@ async def test_full_studio_lifecycle(client):
     # 6. MCP Hub interactive tool invocation
     mcp_info = await client.get("/api/v1/mcp/info")
     assert mcp_info.status_code == 200
-    assert len(mcp_info.json()["tools"]) == 8
+    assert len(mcp_info.json()["tools"]) == 11
 
     mcp_call = await client.post(
         "/api/v1/mcp/invoke",
@@ -279,7 +279,7 @@ async def test_bugfix_mcp_2x_list_and_call_tool(client):
     server = create_fastmcp_server()
     tools = await server.list_tools()
     resources = await server.list_resources()
-    assert len(tools) == 8
+    assert len(tools) == 11
     assert len(resources) == 2
     res = await server.call_tool("reelflow_system_status", {})
     assert res is not None

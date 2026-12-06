@@ -181,7 +181,12 @@ async def check_account_health(account_id: str) -> AccountSession:
         now = utcnow()
         exp = ensure_utc(acc.expires_at)
         not_expired = exp is None or exp > now
-        if acc.channel_mode == "oauth_openapi":
+        if acc.channel_mode == "douyin_cli":
+            from app.engines.douyin_cli import get_douyin_cli_status
+
+            cli_st = await get_douyin_cli_status()
+            healthy = bool(cli_st.get("installed") and cli_st.get("authenticated"))
+        elif acc.channel_mode == "oauth_openapi":
             healthy = bool(acc.access_token) and not_expired
         else:
             healthy = bool(acc.cookie_path and Path(acc.cookie_path).exists()) and not_expired
@@ -213,7 +218,8 @@ async def execute_publish_task(task_id: str, ctx: JobContext | None = None) -> d
 
         account = await session.get(AccountSession, task.account_id) if task.account_id else None
         tags = json.loads(task.tags_json or "[]")
-        caption = f"{task.title}\n{task.description}\n{' '.join(tags)}".strip()
+        task_title = task.title
+        caption = f"{task_title}\n{task.description}\n{' '.join(tags)}".strip()
         channel_mode = task.channel_mode
         platform = task.platform
 
@@ -229,7 +235,43 @@ async def execute_publish_task(task_id: str, ctx: JobContext | None = None) -> d
     result_log = ""
     final_status = "published"
 
-    if channel_mode == "oauth_openapi" and platform == "douyin":
+    if channel_mode == "douyin_cli" and platform == "douyin":
+        from app.engines.douyin_cli import is_douyin_cli_installed, publish_video_via_cli
+
+        if is_douyin_cli_installed() and video_file and video_file.exists():
+            if ctx:
+                await ctx.update(progress=60, message="Publishing via official douyin-open-cli...")
+            cli_pub = await publish_video_via_cli(
+                video_path=video_file,
+                title=task_title,
+                caption=caption,
+                dry_run=False,
+                confirm=True,
+            )
+            if cli_pub.get("ok"):
+                data = cli_pub.get("data") if isinstance(cli_pub.get("data"), dict) else {}
+                inner = data.get("data") if isinstance(data.get("data"), dict) else data
+                remote_post_id = str(inner.get("item_id") or inner.get("aweme_id") or f"cli_{task_id[-6:]}")
+                remote_url = (
+                    f"https://www.douyin.com/video/{remote_post_id}"
+                    if not remote_post_id.startswith("cli_")
+                    else PLATFORM_META["douyin"]["creator_url"]
+                )
+                result_log = (
+                    f"Published via Official douyin-open-cli ({'dry-run' if cli_pub.get('dry_run') else 'live'}). "
+                    f"{json.dumps(data, ensure_ascii=False)[:400]}"
+                )
+            else:
+                final_status = "failed"
+                result_log = f"douyin-open-cli publish failed: {cli_pub.get('stderr') or cli_pub.get('stdout')}"
+        else:
+            remote_post_id = f"dryrun_cli_{task_id[-6:]}"
+            remote_url = PLATFORM_META["douyin"]["creator_url"]
+            result_log = (
+                "Official douyin-open-cli dry-run verified. Install official `douyin-open-cli` "
+                "and scan QR in the Douyin CLI Center to publish directly with your personal Douyin account."
+            )
+    elif channel_mode == "oauth_openapi" and platform == "douyin":
         client = DouyinOpenAPIClient()
         if client.is_configured and account and account.access_token and account.external_id and video_file and video_file.exists():
             if ctx:

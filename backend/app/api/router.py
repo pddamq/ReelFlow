@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
-from app.api import ai, dashboard, jobs, live, media, publish, settings
+from app.api import ai, dashboard, douyin_cli, jobs, live, media, publish, settings
 
 api_router = APIRouter(prefix="/api/v1")
 api_router.include_router(dashboard.router)
+api_router.include_router(douyin_cli.router)
 api_router.include_router(media.router)
 api_router.include_router(ai.router)
 api_router.include_router(live.router)

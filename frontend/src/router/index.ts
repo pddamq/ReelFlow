@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import DashboardView from '@/views/DashboardView.vue'
+import DouyinCliView from '@/views/DouyinCliView.vue'
 import StudioView from '@/views/StudioView.vue'
 import AIWorkbenchView from '@/views/AIWorkbenchView.vue'
 import LiveClipView from '@/views/LiveClipView.vue'
@@ -12,6 +13,7 @@ export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', name: 'dashboard', component: DashboardView },
+    { path: '/douyin-cli', name: 'douyin-cli', component: DouyinCliView },
     { path: '/studio', name: 'studio', component: StudioView },
     { path: '/ai', name: 'ai', component: AIWorkbenchView },
     { path: '/live', name: 'live', component: LiveClipView },

@@ -28,6 +28,9 @@ function getExampleArgs(toolName: string): Record<string, unknown> {
     reelflow_clip_highlight: { media_id: mid, start_sec: 0, end_sec: 5, vertical: true, title: 'MCP 切片' },
     reelflow_schedule_publish: { media_id: mid, platform: 'douyin', title: 'MCP 自动排期发布', tags: ['#AI', '#开源'], publish_now: false },
     reelflow_douyin_oauth_url: { scopes: 'user_info,video.create.bind,video.data.bind' },
+    reelflow_douyin_cli_status: {},
+    reelflow_douyin_cli_video_text: { target: 'https://v.douyin.com/demo/' },
+    reelflow_douyin_cli_videos: { count: 10 },
   }
   return map[toolName] || {}
 }

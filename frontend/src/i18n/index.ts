@@ -4,6 +4,7 @@ export const messages: Record<Locale, Record<string, string>> = {
   zh: {
     brandSubtitle: '本地 AI 短视频工作台 & MCP',
     navDashboard: '工作台总览',
+    navDouyinCli: '官方抖音 CLI',
     navStudio: '素材解析库',
     navAI: 'AI 爆款拆解',
     navLive: '直播与高光切片',
@@ -19,6 +20,7 @@ export const messages: Record<Locale, Record<string, string>> = {
   en: {
     brandSubtitle: 'Local-First AI Studio & MCP',
     navDashboard: 'Overview',
+    navDouyinCli: 'Douyin CLI',
     navStudio: 'Media Studio',
     navAI: 'AI Viral Lab',
     navLive: 'Live & Auto-Clip',

@@ -10,6 +10,7 @@ import {
   Send,
   Settings,
   Sparkles,
+  Terminal,
 } from 'lucide-vue-next'
 import { useAppStore } from '@/stores/app'
 
@@ -18,6 +19,7 @@ const store = useAppStore()
 
 const navItems = computed(() => [
   { path: '/', label: store.t.navDashboard, icon: LayoutDashboard },
+  { path: '/douyin-cli', label: store.t.navDouyinCli, icon: Terminal, badge: 'NEW' },
   { path: '/studio', label: store.t.navStudio, icon: Film },
   { path: '/ai', label: store.t.navAI, icon: Sparkles },
   { path: '/live', label: store.t.navLive, icon: Radio },
@@ -38,7 +40,7 @@ const navItems = computed(() => [
         <div class="font-bold tracking-tight text-base text-white flex items-center gap-1.5">
           ReelFlow
           <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-            v0.1
+            v0.2
           </span>
         </div>
         <div class="text-[11px] text-slate-400 truncate">{{ store.t.brandSubtitle }}</div>
@@ -63,7 +65,13 @@ const navItems = computed(() => [
           class="w-4 h-4 shrink-0"
           :class="route.path === item.path ? 'text-cyan-300' : 'text-slate-400'"
         />
-        <span>{{ item.label }}</span>
+        <span class="flex-1">{{ item.label }}</span>
+        <span
+          v-if="(item as any).badge"
+          class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+        >
+          {{ (item as any).badge }}
+        </span>
       </router-link>
     </nav>
 
@@ -73,7 +81,13 @@ const navItems = computed(() => [
         <span>MCP Server</span>
         <span class="text-emerald-400 flex items-center gap-1">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          8 Tools Ready
+          11 Tools
+        </span>
+      </div>
+      <div class="flex items-center justify-between text-slate-400">
+        <span>Douyin CLI</span>
+        <span :class="store.overview?.engines.douyin_cli_installed ? 'text-emerald-400' : 'text-amber-400'">
+          {{ store.overview?.engines.douyin_cli_installed ? 'Installed' : 'Not Installed' }}
         </span>
       </div>
       <div class="flex items-center justify-between text-slate-400">

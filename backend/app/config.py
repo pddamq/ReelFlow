@@ -46,6 +46,11 @@ class Settings(BaseSettings):
     parser_api_url: str = ""
     parser_timeout: int = 30
 
+    # Official Douyin Open CLI (Personal Account Channel, launched Dec 2026)
+    douyin_cli_path: str = ""
+    douyin_cli_config_dir: str = ""
+    douyin_cli_safe_mode: bool = True
+
     # Official Douyin Open Platform API (Compliant Mode)
     douyin_client_key: str = ""
     douyin_client_secret: str = ""
@@ -121,6 +126,9 @@ RUNTIME_SETTINGS_KEYS = {
     "whisper_api_key",
     "parser_api_url",
     "parser_timeout",
+    "douyin_cli_path",
+    "douyin_cli_config_dir",
+    "douyin_cli_safe_mode",
     "douyin_client_key",
     "douyin_client_secret",
     "douyin_redirect_uri",

@@ -128,12 +128,12 @@ const kpis = [
         <div v-if="store.overview" class="space-y-2.5 text-sm">
           <div
             v-for="row in [
+              { name: '官方抖音 CLI (douyin-open-cli · 2026.12 新开放)', ok: store.overview.engines.douyin_cli_installed, hint: store.overview.engines.douyin_cli_installed ? '个人号官方零风控扫码、逐字稿与直发已就绪' : '点击右上角或侧边栏「官方抖音 CLI」一键安装' },
               { name: 'FFmpeg / FFprobe 音视频内核', ok: store.overview.engines.ffmpeg, hint: '已安装，支持实时转码与9:16切片' },
               { name: 'LLM 大模型接口', ok: store.overview.engines.llm_configured, hint: store.overview.engines.llm_configured ? `${store.overview.engines.llm_provider} / ${store.overview.engines.llm_model}` : '未填 Key（自动启用本地启发式拆解）' },
               { name: 'faster-whisper 本地离线转写', ok: store.overview.engines.faster_whisper_installed, hint: store.overview.engines.cuda_gpu ? '检测到 CUDA GPU 加速' : '可选安装 requirements-ai.txt' },
-              { name: '外部无水印解析 Sidecar', ok: store.overview.engines.external_parser_api_configured, hint: '对接 Douyin_TikTok_Download_API' },
-              { name: '官方抖音开放平台 OpenAPI', ok: store.overview.engines.douyin_openapi_configured, hint: '企业号/蓝V合规 OAuth2 通道' },
-              { name: 'Playwright 本地自动发布', ok: store.overview.engines.playwright_installed, hint: '可选安装，用于本地浏览器投稿' },
+              { name: '官方抖音企业 OpenAPI v2', ok: store.overview.engines.douyin_openapi_configured, hint: '企业号/蓝V合规 OAuth2 通道' },
+              { name: 'Playwright 本地跨平台发布', ok: store.overview.engines.playwright_installed, hint: '用于小红书 / B站 / 快手 / 视频号 / TikTok' },
             ]"
             :key="row.name"
             class="flex items-start justify-between gap-3 p-3 rounded-xl bg-canvas/70 border border-border/60"

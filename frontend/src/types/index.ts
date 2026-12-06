@@ -10,7 +10,28 @@ export interface EngineStatus {
   llm_configured: boolean
   llm_provider: string
   llm_model: string
+  douyin_cli_installed: boolean
+  douyin_cli_binary: string
   douyin_openapi_configured: boolean
+}
+
+export interface DouyinCliStatus {
+  installed: boolean
+  binary_path: string
+  version: string
+  authenticated: boolean
+  auth_data: unknown
+  auth_stderr?: string
+  safe_mode: boolean
+  install: {
+    guide_url: string
+    platform: string
+    windows_powershell: string
+    macos_linux_sh: string
+    default_windows_path: string
+    default_unix_path: string
+    notes: string
+  }
 }
 
 export interface DashboardOverview {
